@@ -68,7 +68,7 @@ int cheatsDisableHealthboxes(void)
 
   while (moby < mEnd)
   {
-    if (moby->oClass == MOBY_ID_HEALTH_BOX_MULT || moby->oClass == MOBY_ID_HEALTH_ORB_MULT)
+    if (moby->oClass == MOBY_ID_PICKUP_HEALTH_BOX_MULT || moby->oClass == MOBY_ID_PICKUP_HEALTH_ORB_MULT)
     {
       // move to 0,0,0
       memset(moby->pos, 0, sizeof(moby->pos));
