@@ -1179,13 +1179,13 @@ typedef struct MobyFunctions
 } MobyFunctions;
 
 struct M8248_Landstalker_PVar { // 0x590
-	/* 0x000 */ SubVars sVars;
-	/* 0x050 */ TargetVars tVars;
-	/* 0x0e0 */ FlashVars fVars;
-	/* 0x0f0 */ EffectorVars eVars;
-	/* 0x100 */ ReactVars rVars;
-	/* 0x180 */ FpsCamVars driverFpsVars;
-	/* 0x2e0 */ VehicleBase *pVehicleBase;
+	/* 0x000 */ u8 sVars[0x50];
+	/* 0x050 */ struct TargetVars tVars;
+	/* 0x0e0 */ struct FlashVars fVars;
+	/* 0x0f0 */ u8 eVars[0x10];
+	/* 0x100 */ u8 rVars[0x80];
+	/* 0x180 */ u8 driverFpsVars[0x160];
+	/* 0x2e0 */ struct VehicleBase *pVehicleBase;
 	/* 0x2e4 */ float fCameraYaw;
 	/* 0x2e8 */ float fLastCameraBodyZ;
 	/* 0x2ec */ float fLastReticuleFrac;
@@ -1193,7 +1193,7 @@ struct M8248_Landstalker_PVar { // 0x590
 	/* 0x2f1 */ unsigned char cChargedMortarBarrels;
 	/* 0x2f2 */ char cTimer;
 	/* 0x2f3 */ char cDriverCameraActive;
-	/* 0x2f4 */ moby *pLegs;
+	/* 0x2f4 */ Moby *pLegs;
 	/* 0x2f8 */ float fFacingYaw;
 	/* 0x2fc */ float fAimPitch;
 	/* 0x300 */ float fYawSpeed;
@@ -1204,7 +1204,7 @@ struct M8248_Landstalker_PVar { // 0x590
 	/* 0x314 */ int iMortarFireTimer;
 	/* 0x318 */ float fMortarPitch;
 	/* 0x31c */ float fMortarRotSpeed;
-	/* 0x320 */ moby *pController;
+	/* 0x320 */ Moby *pController;
 	/* 0x324 */ float fMortarAimYaw;
 	/* 0x328 */ float fMortarAimPitch;
 	/* 0x32c */ float fMortarAimYawSpeed;
@@ -1227,7 +1227,7 @@ struct M8248_Landstalker_PVar { // 0x590
 	/* 0x354 */ char bAutoGrabPlayer;
 	/* 0x355 */ char bCannotExitVehicle;
 	/* 0x356 */ short int iSoundHorn;
-	/* 0x358 */ moby *pStationaryTurretBase;
+	/* 0x358 */ Moby *pStationaryTurretBase;
 	/* 0x35c */ unsigned char cHitEffectTimers[2];
 	/* 0x35e */ char cPadB[1];
 	/* 0x35f */ char bAutoSpawn;
@@ -1236,16 +1236,16 @@ struct M8248_Landstalker_PVar { // 0x590
 	/* 0x370 */ char mortarRefireDelay[6];
 	/* 0x376 */ char cMortarBarrelCharging;
 	/* 0x377 */ char cNextMortarTarget;
-	/* 0x378 */ moby *pMortarTargets[6];
+	/* 0x378 */ Moby *pMortarTargets[6];
 	/* 0x390 */ vec4 vLastCameraPos;
 	/* 0x3a0 */ vec4f vLastCameraRot;
 	/* 0x3b0 */ vec4 vLastPassengerCameraPos;
 	/* 0x3c0 */ vec4f vLastPassengerCameraRot;
-	/* 0x3d0 */ Manipulator gunPitchManips[2];
-	/* 0x450 */ Manipulator gunRotManips[2];
-	/* 0x4d0 */ Manipulator mortarManip;
-	/* 0x510 */ Manipulator frontCanopyManip;
-	/* 0x550 */ Manipulator backCanopyManip;
+	/* 0x3d0 */ struct Manipulator gunPitchManips[2];
+	/* 0x450 */ struct Manipulator gunRotManips[2];
+	/* 0x4d0 */ struct Manipulator mortarManip;
+	/* 0x510 */ struct Manipulator frontCanopyManip;
+	/* 0x550 */ struct Manipulator backCanopyManip;
 };
 
 /*
